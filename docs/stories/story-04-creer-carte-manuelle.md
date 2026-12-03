@@ -1,6 +1,6 @@
 # Créer une carte manuelle
 
-Status: Approved
+Status: Review
 Epic: Parcourir sa collection et la tenir à jour
 
 En tant que collectionneur,
