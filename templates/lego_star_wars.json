@@ -1,0 +1,26 @@
+{
+  "categorie": "lego_star_wars",
+  "libelle": "LEGO Star Wars",
+  "marques": ["LEGO"],
+  "champs": {
+    "numero_set": "text",
+    "nom": "text",
+    "annee": "int",
+    "nb_pieces": "int",
+    "nb_minifigs": "int",
+    "gamme": ["System", "UCS", "Helmet Collection", "Diorama", "Microfighters", "BrickHeadz", "Technic"],
+    "ere": ["Prélogie", "Trilogie originale", "Postlogie", "Séries (Mandalorian, Andor...)", "Clone Wars", "Autre"],
+    "prix_lancement_eur": "float",
+    "retire": "bool",
+    "image_url": "url"
+  },
+  "sources": ["rebrickable", "wikipedia", "brickset"],
+  "liens_annonces": {
+    "ebay": "https://www.ebay.fr/sch/i.html?_nkw=lego+{numero_set}",
+    "leboncoin": "https://www.leboncoin.fr/recherche?text=lego%20{numero_set}",
+    "vinted": "https://www.vinted.fr/catalog?search_text=lego%20{numero_set}",
+    "bricklink": "https://www.bricklink.com/v2/catalog/catalogitem.page?S={numero_set}-1"
+  },
+  "rebrickable_theme_id": 158,
+  "champs_libres": true
+}
