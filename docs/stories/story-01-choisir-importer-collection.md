@@ -1,6 +1,6 @@
 # Choisir et importer sa collection
 
-Status: Review
+Status: Done
 Epic: Parcourir sa collection et la tenir à jour
 
 En tant que collectionneur,

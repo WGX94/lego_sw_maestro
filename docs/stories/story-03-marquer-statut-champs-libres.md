@@ -1,6 +1,6 @@
 # Marquer statut et champs libres
 
-Status: Review
+Status: Done
 Epic: Parcourir sa collection et la tenir à jour
 
 En tant que collectionneur,

@@ -19,3 +19,7 @@ Sources : docs/stories/story-01-choisir-importer-collection.md, docs/stories/sto
 ### 2026-12-03T15:55:50.521Z | dev | implementer | a-servi
 Sujet : Choisir et importer sa collection ; Consulter fiche, cote et annonces ; Marquer statut et champs libres
 Sources : aucune
+
+### 2026-12-03T15:57:20.334Z | verification | executer-checks | a-servi
+Sujet : Choisir et importer sa collection ; Consulter fiche, cote et annonces ; Marquer statut et champs libres
+Sources : docs/stories/story-01-choisir-importer-collection.md, docs/stories/story-02-consulter-fiche-cote-annonces.md, docs/stories/story-03-marquer-statut-champs-libres.md, docs/stories/checks/story-01-choisir-importer-collection.checks.md, docs/stories/checks/story-02-consulter-fiche-cote-annonces.checks.md, docs/stories/checks/story-03-marquer-statut-champs-libres.checks.md, docs/architecture.md
