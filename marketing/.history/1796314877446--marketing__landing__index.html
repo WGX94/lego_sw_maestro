@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CollecTrack : suivre sa collection LEGO Star Wars, chaque donnée sourcée</title>
+    <meta
+      name="description"
+      content="CollecTrack est une application web qui suit votre collection LEGO Star Wars : 1 089 sets importés, la source de chaque donnée affichée, un badge « à vérifier » quand elle manque, et vos notes gardées sur votre appareil."
+    />
+    <meta name="theme-color" content="#F8FAFC" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232563EB'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%23F8FAFC'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23F8FAFC'/%3E%3Ccircle cx='11' cy='21' r='4' fill='%23F8FAFC'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23EA580C'/%3E%3C/svg%3E"
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "CollecTrack",
+            "applicationCategory": "LifestyleApplication",
+            "operatingSystem": "Navigateur web",
+            "description": "Application web de suivi de collection LEGO Star Wars : 1 089 sets importés depuis Rebrickable, source affichée pour chaque donnée, badge « à vérifier » quand elle manque, statut possédé, manquant ou wishlist, notes privées gardées sur l'appareil.",
+            "inLanguage": "fr",
+            "dateModified": "2026-12-03"
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Qu'est-ce que CollecTrack ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "CollecTrack est une application web de suivi de collection qui affiche la source de chaque donnée, pour les collectionneurs de LEGO Star Wars. Elle embarque 1 089 sets sortis de 1999 à 2027." }
+              },
+              {
+                "@type": "Question",
+                "name": "Faut-il créer un compte ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Non. CollecTrack fonctionne dans votre navigateur, sans compte et sans serveur. Votre collection est enregistrée sur votre appareil." }
+              },
+              {
+                "@type": "Question",
+                "name": "D'où viennent les données des sets ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Le catalogue vient de Rebrickable, relevé le 3 décembre 2026. Chaque champ affiche sa source et sa date ; un champ sans source porte le badge « à vérifier »." }
+              },
+              {
+                "@type": "Question",
+                "name": "La cote d'un set est-elle fiable ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "La cote affiche toujours sa date et sa source. Une cote de plus de 365 jours est marquée « ancienne ». Sans donnée sourcée, CollecTrack affiche « à vérifier » plutôt qu'un prix inventé." }
+              },
+              {
+                "@type": "Question",
+                "name": "Mes notes privées sont-elles partagées ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Non. Le lieu de trouvaille, le vendeur, le prix payé, le contexte et les commentaires restent sur votre appareil. CollecTrack n'a pas de serveur." }
+              },
+              {
+                "@type": "Question",
+                "name": "Existe-t-il une application mobile ?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Pas encore. CollecTrack est aujourd'hui un prototype web qui s'ouvre dans le navigateur d'un ordinateur ou d'un téléphone." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <h1>CollecTrack : sachez quels sets LEGO Star Wars vous avez, et d'où vient chaque chiffre.</h1>
+      <p>
+        CollecTrack est une application web de suivi de collection qui affiche la source de chaque donnée, pour les
+        collectionneurs de LEGO Star Wars. Elle importe 1 089 sets (1999 à 2027) depuis Rebrickable, marque « à vérifier »
+        les champs sans source et garde vos notes privées sur votre appareil.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
