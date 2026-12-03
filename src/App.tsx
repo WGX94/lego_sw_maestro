@@ -5,6 +5,7 @@ import { memoriserEtat } from './db/ecrire';
 import { compterObjets } from './db/objets';
 import { Onboarding } from './ecrans/Onboarding';
 import { Liste } from './ecrans/Liste';
+import { Fiche } from './ecrans/Fiche';
 
 type Etat = { phase: 'ouverture' } | { phase: 'erreur'; message: string } | { phase: 'prete'; nbObjets: number };
 
@@ -32,6 +33,7 @@ export function App() {
         <Route path="/" element={<Navigate to={etat.nbObjets > 0 ? '/liste' : '/onboarding'} replace />} />
         <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/liste" element={<Liste />} />
+        <Route path="/fiche/:id" element={<Fiche />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>

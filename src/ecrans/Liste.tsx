@@ -1,22 +1,47 @@
 import { useMemo, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { baseOuverte } from '../db/ouvrir';
 import { listerObjets } from '../db/objets';
-import { normaliserRecherche, type CompteRendu } from '../metier/importer';
+import { useVersionBase } from '../db/useVersionBase';
+import { importerFichierEmbarque, normaliserRecherche, type CompteRendu } from '../metier/importer';
 import { ChampSource } from '../composants/ChampSource';
-
-const LIBELLES_STATUT: Record<string, string> = { manquant: 'manquant', possede: 'possédé', wishlist: 'souhaité' };
+import { BoutonStatut } from '../composants/BoutonStatut';
 
 export function Liste() {
-  const compteRendu = (useLocation().state as { compteRendu?: CompteRendu } | null)?.compteRendu;
+  const compteRenduOnboarding = (useLocation().state as { compteRendu?: CompteRendu } | null)?.compteRendu;
+  const [compteRenduReimport, setCompteRenduReimport] = useState<CompteRendu | null>(null);
+  const compteRendu = compteRenduReimport ?? compteRenduOnboarding;
+  const [reimportEnCours, setReimportEnCours] = useState(false);
+  const [erreurEcriture, setErreurEcriture] = useState<string | null>(null);
   const [recherche, setRecherche] = useState('');
-  const objets = useMemo(() => listerObjets(baseOuverte(), normaliserRecherche(recherche)), [recherche]);
+  const version = useVersionBase();
+  const { objets, erreurLecture } = useMemo(() => {
+    try {
+      return { objets: listerObjets(baseOuverte(), normaliserRecherche(recherche)), erreurLecture: null };
+    } catch (erreur) {
+      console.error(`[liste] lecture impossible pour la recherche « ${recherche} »`, erreur);
+      return { objets: [], erreurLecture: 'Lecture de la collection impossible : rechargez la page.' };
+    }
+  }, [recherche, version]);
+
+  async function reimporter() {
+    setReimportEnCours(true);
+    setErreurEcriture(null);
+    try {
+      setCompteRenduReimport(await importerFichierEmbarque());
+    } catch (erreur) {
+      console.error('[liste] réimport impossible', erreur);
+      setErreurEcriture(erreur instanceof Error ? erreur.message : String(erreur));
+    } finally {
+      setReimportEnCours(false);
+    }
+  }
   const conteneur = useRef<HTMLDivElement>(null);
   const virtualiseur = useVirtualizer({
     count: objets.length,
     getScrollElement: () => conteneur.current,
-    estimateSize: () => 56,
+    estimateSize: () => 64,
     overscan: 10,
   });
 
@@ -28,6 +53,11 @@ export function Liste() {
           {compteRendu.importes} sets importés, {compteRendu.ignores} objets ignorés.
         </p>
       )}
+      <button type="button" onClick={reimporter} disabled={reimportEnCours}>
+        {reimportEnCours ? 'Réimport en cours…' : 'Réimporter le catalogue'}
+      </button>
+      {erreurEcriture && <p className="erreur" role="alert">{erreurEcriture}</p>}
+      {erreurLecture && <p className="erreur" role="alert">{erreurLecture}</p>}
       <label htmlFor="recherche">Rechercher un set (nom ou numéro)</label>
       <input
         id="recherche"
@@ -42,7 +72,6 @@ export function Liste() {
         <ul style={{ height: virtualiseur.getTotalSize(), position: 'relative', margin: 0, padding: 0, listStyle: 'none' }}>
           {virtualiseur.getVirtualItems().map((ligne) => {
             const o = objets[ligne.index];
-            const statut = LIBELLES_STATUT[o.statut] ?? o.statut;
             return (
               <li
                 key={o.id}
@@ -56,10 +85,12 @@ export function Liste() {
                   <ChampSource objet={o} champ="numero_set" libelle="Numéro" valeur={o.numero_set} />
                 </strong>
                 <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                  <ChampSource objet={o} champ="nom" libelle="Nom" valeur={o.nom} />
+                  <Link to={`/fiche/${encodeURIComponent(o.id)}`}>
+                    <ChampSource objet={o} champ="nom" libelle="Nom" valeur={o.nom} />
+                  </Link>
                 </span>
                 <ChampSource objet={o} champ="annee" libelle="Année" valeur={o.annee} />
-                <span aria-label={`Statut : ${statut}`}>{statut}</span>
+                <BoutonStatut objetId={o.id} statut={o.statut} nom={o.nom} />
               </li>
             );
           })}

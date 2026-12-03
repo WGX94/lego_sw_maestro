@@ -1,4 +1,5 @@
 import { ecrire } from '../db/ecrire';
+import { eurosEnCentimes } from './cote';
 import { enregistrerCatalogue, type LigneCatalogue, type Source } from '../db/objets';
 
 export type CompteRendu = { importes: number; ignores: number };
@@ -15,6 +16,10 @@ export function normaliserRecherche(texte: string): string {
 
 function entierOuNull(v: unknown): number | null {
   return Number.isInteger(v) ? (v as number) : null;
+}
+
+function texteOuNull(v: unknown): string | null {
+  return typeof v === 'string' && v.trim() ? v.trim() : null;
 }
 
 function objetOuVide<T>(v: unknown): Record<string, T> {
@@ -45,6 +50,12 @@ export function preparerImport(fichier: unknown): { lignes: LigneCatalogue[]; ig
       annee: entierOuNull(brut.annee),
       // Rebrickable note 0 pièce pour les packs : valeur inconnue, donc absente (affichée « à vérifier »).
       nb_pieces: (entierOuNull(brut.nb_pieces) ?? 0) >= 1 ? (brut.nb_pieces as number) : null,
+      nb_minifigs: entierOuNull(brut.nb_minifigs),
+      gamme: texteOuNull(brut.gamme),
+      ere: texteOuNull(brut.ere),
+      prix_lancement_centimes:
+        typeof brut.prix_lancement_eur === 'number' && brut.prix_lancement_eur >= 0 ? eurosEnCentimes(brut.prix_lancement_eur) : null,
+      retire: typeof brut.retire === 'boolean' ? Number(brut.retire) : null,
       image_url: typeof brut.image_url === 'string' ? brut.image_url : null,
       sources: objetOuVide<Source>(brut.sources),
       a_verifier: Array.isArray(brut.a_verifier) ? brut.a_verifier.map(String) : [],
@@ -53,6 +64,12 @@ export function preparerImport(fichier: unknown): { lignes: LigneCatalogue[]; ig
     });
   }
   return { lignes, ignores };
+}
+
+// Le fichier embarqué est chargé à la demande : il pèse 1,7 Mo.
+export async function importerFichierEmbarque(): Promise<CompteRendu> {
+  const { default: fichier } = await import('../../output/lego_star_wars.json');
+  return importerCollection(fichier);
 }
 
 export async function importerCollection(fichier: unknown): Promise<CompteRendu> {

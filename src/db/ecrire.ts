@@ -3,6 +3,11 @@ import { baseOuverte, restaurerBase, sauverOctets } from './ouvrir';
 
 export const MESSAGE_ESPACE = 'Espace insuffisant : libérez de la place puis réessayez';
 
+// Prévient les écrans qu'une écriture a abouti : ils relisent la base (voir useVersionBase).
+export const changementsBase = new EventTarget();
+let versionBase = 0;
+export const lireVersionBase = () => versionBase;
+
 // Dernier état connu comme sauvegardé : sert à revenir en arrière si la sauvegarde échoue.
 let dernierEtat: Uint8Array | null = null;
 
@@ -44,5 +49,7 @@ export async function ecrire<T>(operation: string, fn: (db: Database) => T): Pro
     throw new Error(messagePanne(erreur), { cause: erreur });
   }
   dernierEtat = octets;
+  versionBase++;
+  changementsBase.dispatchEvent(new Event('change'));
   return resultat;
 }

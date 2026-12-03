@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { importerCollection } from '../metier/importer';
+import { importerFichierEmbarque } from '../metier/importer';
 
 const CATEGORIES_INDISPONIBLES = ['Synthétiseurs', 'Calculatrices', 'Consoles de jeux', 'Ordinateurs'];
 
@@ -19,8 +19,7 @@ export function Onboarding() {
     setErreur(null);
     setEnCours(true);
     try {
-      const { default: fichier } = await import('../../output/lego_star_wars.json');
-      const compteRendu = await importerCollection(fichier);
+      const compteRendu = await importerFichierEmbarque();
       navigate('/liste', { replace: true, state: { compteRendu } });
     } catch (err) {
       console.error('[onboarding] import impossible', err);
